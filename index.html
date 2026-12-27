@@ -11,7 +11,7 @@
     <meta property="og:url" content="https://legfukuoka.github.io/allkyushu/">
     <meta property="og:title" content="第10回 LEG Fukuoka & All Kyushu 教育イベント｜次期学習指導要領 × AI・ICT活用">
     <meta property="og:description" content="2027年2月13日(土) 12:30〜16:40（受付12:00〜）敬愛小学校にて開催！講演・ワークショップ・2回転のリアルブレイクアウトルームで、これからの教育を一緒に考えます。">
-    <meta property="og:image" content="https://www.keiai.net/syo/images/event_20270213.jpg">
+    <meta property="og:image" content="https://legfukuoka.github.io/allkyushu/event20270213.jpg">
     <meta name="twitter:card" content="summary_large_image">
 
     <!-- Google Fonts -->
@@ -358,13 +358,6 @@
         }
 
         /* ▼ 講演・講師カード ▼ */
-        .speaker-lead {
-            font-size: 0.95rem;
-            color: #444;
-            margin-bottom: 20px;
-            line-height: 1.7;
-        }
-
         .lecture-cards {
             display: flex;
             flex-direction: column;
@@ -634,12 +627,6 @@
             border-bottom-color: #FFE082;
         }
 
-        .schedule-break dt,
-        .schedule-break dd {
-            background-color: #FAFBFC;
-            color: #666;
-        }
-
         .schedule-sub {
             display: block;
             font-size: 0.85rem;
@@ -758,21 +745,90 @@
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
         .event-card:hover {
             transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ▼ リンク付きアーカイブカード（タップできることを明示） ▼ */
+        .event-card--linked a {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            color: inherit;
+        }
+        .event-card__label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--color-primary);
+            color: #fff;
+            font-size: 0.84rem;
+            font-weight: 700;
+            padding: 10px 12px;
+            transition: background-color 0.2s;
+        }
+        .event-card--linked a:hover .event-card__label {
+            background-color: var(--color-primary-dark);
         }
 
         /* ==================================================
-           フッター
+           フッター＆リンク集
         ================================================== */
         .footer {
             background-color: var(--color-primary);
             color: var(--color-white);
             text-align: center;
-            padding: 30px 20px;
+            padding: 40px 20px 30px;
             font-size: 0.9rem;
+        }
+
+        .footer-links__title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            margin-bottom: 16px;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .footer-links__list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 14px;
+            margin-bottom: 28px;
+        }
+
+        .footer-links__list a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 9px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 50px;
+            background-color: rgba(255, 255, 255, 0.08);
+            transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+        }
+
+        .footer-links__list a:hover {
+            background-color: rgba(255, 255, 255, 0.22);
+            border-color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .footer__copy {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 20px;
+            font-size: 0.85rem;
+            opacity: 0.9;
         }
 
         /* ==================================================
@@ -837,6 +893,13 @@
                 width: 100%;
                 padding: 15px 20px;
             }
+            .footer-links__list {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .footer-links__list a {
+                justify-content: center;
+            }
         }
     </style>
 </head>
@@ -863,7 +926,7 @@
                 <h2 class="section__title">最新のイベント案内</h2>
                 
                 <div class="event-card-main">
-                    <!-- ▼▼▼ イベントバナー画像（実際のファイル名に合わせて書き換えてください） ▼▼▼ -->
+                    <!-- イベントバナー画像 -->
                     <img src="event20270213.jpg" alt="第10回 LEG Fukuoka & All Kyushu 教育イベント 次期学習指導要領 × AI・ICT活用" class="event-card-main__img">
                     
                     <div class="event-card-main__content">
@@ -886,9 +949,8 @@
                                     <span class="event-meta-item__label">開催日時</span>
                                     <p class="event-meta-item__value">2027年2月13日（土）</p>
                                     <span class="event-meta-item__sub">
-                                        12:30 〜 16:40（受付 12:00〜12:30）<br>
-                                    
-                                </span>
+                                        12:30 〜 16:40（受付 12:00〜12:30）
+                                    </span>
                                 </div>
                             </div>
 
@@ -898,8 +960,7 @@
                                     <span class="event-meta-item__label">会場</span>
                                     <p class="event-meta-item__value">敬愛小学校</p>
                                     <span class="event-meta-item__sub">
-                                        〒800-0057 福岡県北九州市門司区大里新町11-7<br>
-                                       
+                                        〒800-0057 福岡県北九州市門司区大里新町11-7
                                     </span>
                                 </div>
                             </div>
@@ -907,7 +968,6 @@
 
                         <!-- 上部ボタンエリア -->
                         <div class="btn-group">
-                            <!-- ※フォームURLが2種類ありましたので、公開前に正しい方かご確認ください -->
                             <a href="https://forms.gle/K18Cbea9CBEjBFH28" class="btn" target="_blank" rel="noopener noreferrer">
                                 <i class="fas fa-pen-to-square"></i>お申し込みはこちら
                             </a>
@@ -928,8 +988,8 @@
                                 <div class="event-lead-box">
                                     <p class="event-lead-box__catch">
                                         生成AIの急速な進化、そして次期学習指導要領への改訂。<br>
-                                      大きな変革期を迎えた今、これからの「学び」を一緒に考えませんか？
-                                  </p>
+                                        大きな変革期を迎えた今、これからの「学び」を一緒に考えませんか？
+                                    </p>
                                     <p class="event-lead-box__text">
                                         これからの時代を生きる子どもたちに、私たちはどのような学びを届けていくべきなのでしょうか。<br>
                                         本イベントでは、AI・ICTを活用した授業づくりや、子どもたちが主体的に学ぶための授業改善、そしてこれからの学校教育の可能性について、参加者の皆さんと一緒に考え、学びを深めます。
@@ -944,33 +1004,33 @@
 
                             <!-- 講演内容・ご講師 -->
                             <div class="detail-section">
-                              <h3 class="detail-title"><i class="fas fa-microphone-alt"></i> 講演内容・ご講師</h3>
+                                <h3 class="detail-title"><i class="fas fa-microphone-alt"></i> 講演内容・ご講師</h3>
                                 
                                 <div class="lecture-cards">
                                     
                                     <!-- 講演1：前田先生 -->
                                     <div class="lecture-card">
-                                      <div class="lecture-card__header">
-                                        <div class="lecture-card__meta">
+                                        <div class="lecture-card__header">
+                                            <div class="lecture-card__meta">
                                                 <span class="lecture-badge">第1部 講演</span>
                                                 <span class="lecture-time"><i class="far fa-clock"></i> 12:30〜13:30</span>
-                                          </div>
-                                          <h4 class="lecture-title">
-                                              AI時代、学びはどう変わるのか
-                                              <span class="lecture-title__sub">〜次期学習指導要領を見据え、子どもが自ら問い、考え、学びを創り出す授業へ〜</span>
-                                          </h4>
+                                            </div>
+                                            <h4 class="lecture-title">
+                                                AI時代、学びはどう変わるのか
+                                                <span class="lecture-title__sub">〜次期学習指導要領を見据え、子どもが自ら問い、考え、学びを創り出す授業へ〜</span>
+                                            </h4>
                                         </div>
-                                      <div class="lecture-card__body">
-                                        <div class="lecture-speaker">
+                                        <div class="lecture-card__body">
+                                            <div class="lecture-speaker">
                                                 <div class="speaker-icon"><i class="fas fa-user-tie"></i></div>
                                                 <div class="speaker-info">
                                                     <span class="speaker-school">熊本大学大学院 教育学研究科</span>
                                                     <span class="speaker-name">前田 康裕 先生</span>
                                                 </div>
-                                          </div>
-                                          <span class="lecture-note">※詳細は順次公開いたします。</span>
+                                            </div>
+                                            <span class="lecture-note">※詳細は順次公開いたします。</span>
                                         </div>
-                                  </div>
+                                    </div>
 
                                     <!-- 講演2：中村先生 -->
                                     <div class="lecture-card">
@@ -1025,7 +1085,7 @@
                                         </div>
                                     </div>
 
-                              </div>
+                                </div>
                             </div>
 
                             <!-- リアルブレイクアウトルーム（分科会） -->
@@ -1059,14 +1119,14 @@
 
                             <!-- タイムスケジュール -->
                             <div class="detail-section">
-                              <h3 class="detail-title"><i class="far fa-clock"></i> タイムスケジュール</h3>
-                              <dl class="schedule-list">
+                                <h3 class="detail-title"><i class="far fa-clock"></i> タイムスケジュール</h3>
+                                <dl class="schedule-list">
                                     <dt>12:00〜12:30</dt>
                                     <dd><strong>受付</strong><span class="schedule-sub">場所：玄関（受付後、3F 礼拝堂へお進みください）</span></dd>
 
                                     <div class="schedule-part">
-                                        <i class="fas fa-flag"></i> 第1部（会場：3F 礼拝堂  ）
-                                  </div>
+                                        <i class="fas fa-flag"></i> 第1部（会場：3F 礼拝堂）
+                                    </div>
                                     <dt>12:30</dt>
                                     <dd><strong>第1部 開始</strong></dd>
                                     <dt>12:30〜13:30</dt>
@@ -1075,7 +1135,7 @@
                                         <span class="schedule-sub">「AI時代、学びはどう変わるのか。」〜次期学習指導要領を見据え、子どもが自ら問い、考え、学びを創り出す授業へ〜</span>
                                     </dd>
 
-                                    <dt class="schedule-break-item" style="background:#FAFBFC;color:#666;">13:30〜13:40</dt>
+                                    <dt style="background:#FAFBFC;color:#666;">13:30〜13:40</dt>
                                     <dd style="background:#FAFBFC;color:#666;">休憩</dd>
 
                                     <div class="schedule-part">
@@ -1112,7 +1172,6 @@
                                     <dt>16:30〜16:40</dt>
                                     <dd>
                                         <strong>閉会（3F 礼拝堂）</strong>
-                                        <span class="schedule-sub">&nbsp;</span>
                                     </dd>
 
                                     <div class="schedule-part schedule-part--after">
@@ -1193,8 +1252,6 @@
                 <h2 class="section__title">過去のイベント</h2>
                 
                 <div class="event-grid">
-                    <!-- 2026年6月イベント（先頭に配置） -->
-                  
                     <div class="event-card"><img src="https://www.keiai.net/syo/images/event_past1.jpg" alt="過去のイベント1" loading="lazy"></div>
                     <div class="event-card"><img src="https://www.keiai.net/syo/images/event_past2.jpg" alt="過去のイベント2" loading="lazy"></div>
                     <div class="event-card"><img src="https://www.keiai.net/syo/images/event_past3.jpg" alt="過去のイベント3" loading="lazy"></div>
@@ -1203,16 +1260,49 @@
                     <div class="event-card"><img src="https://www.keiai.net/syo/images/event_past6.jpg" alt="過去のイベント6" loading="lazy"></div>
                     <div class="event-card"><img src="https://www.keiai.net/syo/images/event_past7.jpg" alt="過去のイベント7" loading="lazy"></div>
                     <div class="event-card"><img src="https://www.keiai.net/syo/images/event_past8.jpg" alt="過去のイベント8" loading="lazy"></div>
-					  <div class="event-card"><img src="https://www.keiai.net/syo/images/event_latest.jpg" alt="2026年6月イベント" loading="lazy"></div>
+                    <!-- 2026年6月イベント（アーカイブ詳細ページへリンク） -->
+                    <div class="event-card event-card--linked">
+                        <a href="info202606.html">
+                            <img src="https://www.keiai.net/syo/images/event_latest.jpg" alt="2026年6月イベント" loading="lazy">
+                            <span class="event-card__label">
+                                <i class="fas fa-circle-arrow-right"></i>アーカイブ詳細を見る
+                            </span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- フッター -->
+    <!-- フッター＆リンク集 -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; LEG Fukuoka and All Kyushu. All Rights Reserved.</p>
+            <nav aria-label="関連リンク集">
+                <p class="footer-links__title">関連リンク</p>
+                <ul class="footer-links__list">
+                    <li>
+                        <a href="https://legfukuoka.github.io/allkyushu/">
+                            <i class="fas fa-home"></i>ホームへ戻る
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://n.loilo.tv/ja/" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-external-link-alt"></i>ロイロノート
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://n.loilo.tv/ja/resources/openclass.html?view=card" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-external-link-alt"></i>ロイロノート公開セミナー一覧
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://help.loilonote.app/--608b88eafed1310022417bd7" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-external-link-alt"></i>LEGとは
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <p class="footer__copy">&copy; LEG Fukuoka and All Kyushu. All Rights Reserved.</p>
         </div>
     </footer>
 
