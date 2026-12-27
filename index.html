@@ -705,6 +705,56 @@
         }
 
         /* ▼ 結びのCTAエリア ▼ */
+		/* ▼ SNSシェアボタン ▼ */
+        .share-area {
+            margin-top: 26px;
+            padding-top: 22px;
+            border-top: 1px dashed #BFD8F2;
+        }
+        .share-area__title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #444;
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+        .share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+            transition: transform 0.2s, opacity 0.2s, background-color 0.2s;
+        }
+        .share-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+        .share-btn--fb { background-color: #1877F2; }
+        .share-btn--x { background-color: #14171A; }
+        .share-btn--x svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+        .share-btn--line { background-color: #06C755; }
+        .share-btn--copy { background-color: #64748B; }
+        .share-btn--copy.is-copied { background-color: var(--color-primary); }
+        .share-area__hint {
+            font-size: 0.78rem;
+            color: #666;
+            margin-top: 10px;
+        }
         .closing-cta {
             background-color: #F0F7FF;
             border-radius: 12px;
@@ -1218,18 +1268,38 @@
                         </div>
 
                         <!-- 結びのメッセージ＆下部ボタンエリア -->
-                        <div class="closing-cta">
-                            <p class="closing-cta__lead">
-                                次期学習指導要領を見据え、これからの教育を<br>
-                                一緒に考え、学び合い、つながる一日にしませんか？
-                            </p>
-                            <p class="closing-cta__sub">
-                                九州各地、そして全国の教育関係者の皆さまのご参加を心よりお待ちしております！
-                            </p>
-                            <div class="btn-group" style="margin: 0;">
-                                <a href="https://forms.gle/K18Cbea9CBEjBFH28" class="btn" target="_blank" rel="noopener noreferrer">
-                                    <i class="fas fa-pen-to-square"></i>お申し込みはこちら
-                                </a>
+                       <!-- SNSシェアボタン -->
+                            <div class="share-area">
+                                <p class="share-area__title">
+                                    <i class="fas fa-share-alt" style="margin-right: 4px; color: var(--color-primary);"></i>ぜひ、シェアやお知り合いの先生方へのご紹介もよろしくお願いいたします！
+                                </p>
+                                <div class="share-buttons">
+                                    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Flegfukuoka.github.io%2Fallkyushu%2F"
+                                       class="share-btn share-btn--fb"
+                                       target="_blank" rel="noopener noreferrer"
+                                       aria-label="Facebookでシェア">
+                                        <i class="fab fa-facebook-f"></i>Facebook
+                                    </a>
+                                    <a href="#"
+                                       id="js-share-x"
+                                       class="share-btn share-btn--x"
+                                       target="_blank" rel="noopener noreferrer"
+                                       aria-label="Xでシェア">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                                        でシェア
+                                    </a>
+                                    <a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Flegfukuoka.github.io%2Fallkyushu%2F"
+                                       class="share-btn share-btn--line"
+                                       target="_blank" rel="noopener noreferrer"
+                                       aria-label="LINEで送る">
+                                        <i class="fab fa-line" style="font-size: 1.15em;"></i>LINEで送る
+                                    </a>
+                                    <button type="button" id="js-copy-url" class="share-btn share-btn--copy">
+                                        <i class="fas fa-link"></i><span>URLをコピー</span>
+                                    </button>
+                                </div>
+                                <p class="share-area__hint">※Instagramストーリーズ等へのシェアは「URLをコピー」をご利用ください</p>
+                            </div>
 
                                 <!-- ※ご案内状PDFが完成したらコメントを外してURLを設定してください -->
                                 <!--
@@ -1237,10 +1307,7 @@
                                     <i class="far fa-file-pdf"></i>参加ご案内状はこちら
                                 </a>
                                 -->
-                            </div>
-                            <p class="closing-cta__note">
-                                <i class="fas fa-share-alt" style="margin-right: 4px;"></i>ぜひ、シェアやお知り合いの先生方へのご紹介もよろしくお願いいたします。
-                            </p>
+                           
                         </div>
 
                     </div>
@@ -1307,6 +1374,44 @@
             <p class="footer__copy">&copy; LEG Fukuoka and All Kyushu. All Rights Reserved.</p>
         </div>
     </footer>
+<script>
+        (function () {
+            const shareUrl = 'https://legfukuoka.github.io/allkyushu/';
+            const shareText = '【第10回 LEG Fukuoka & All Kyushu】\n2027年2月13日(土) 敬愛小学校にて開催！\nテーマは「次期学習指導要領 × AI・ICT活用」\n#LEGFukuoka #LEGAllKyushu #次期学習指導要領 #生成AI';
 
+            // Xシェアリンクを自動生成
+            const xBtn = document.getElementById('js-share-x');
+            if (xBtn) {
+                xBtn.href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(shareUrl);
+            }
+
+            // URLコピーボタン
+            const copyBtn = document.getElementById('js-copy-url');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', function () {
+                    const label = copyBtn.querySelector('span');
+                    const icon = copyBtn.querySelector('i');
+                    const showDone = function () {
+                        copyBtn.classList.add('is-copied');
+                        label.textContent = 'コピーしました！';
+                        icon.className = 'fas fa-check';
+                        setTimeout(function () {
+                            copyBtn.classList.remove('is-copied');
+                            label.textContent = 'URLをコピー';
+                            icon.className = 'fas fa-link';
+                        }, 2500);
+                    };
+
+                    if (navigator.clipboard && window.isSecureContext) {
+                        navigator.clipboard.writeText(shareUrl).then(showDone).catch(function () {
+                            prompt('このURLをコピーしてください', shareUrl);
+                        });
+                    } else {
+                        prompt('このURLをコピーしてください', shareUrl);
+                    }
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
